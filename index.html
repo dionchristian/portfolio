@@ -190,8 +190,8 @@
               <dd>100K+ txns</dd>
             </div>
             <div class="hero-stat">
-              <dt>24/7 Go trading engine</dt>
-              <dd>6 live pairs</dd>
+              <dt>json-memory (PyPI)</dt>
+              <dd>64–88% less prompt</dd>
             </div>
             <div class="hero-stat">
               <dt>Engineering &amp; IT ops</dt>
@@ -212,9 +212,10 @@
               </div>
               <h2 class="now-heading" id="now-title">Current focus</h2>
               <ul class="now-list">
+                <li><strong>Why I do this:</strong> Five years as a teacher and vice principal in Sukabumi—building a school system that cut 80% of manual paperwork—hooked me on building dependable software for lean institutions that enterprise vendors ignore.</li>
                 <li><strong>Bank VARIA (IT PE):</strong> Overseeing VariaGo &amp; SNAP/QRIS gateway ops, RBAC reviews, DR drills, and POJK 34/2025 &amp; UU PDP readiness.</li>
                 <li><strong>LOXA Digital (Advisory):</strong> Architecture reviews for OpenBankPlus modules and Indonesian HRIS PPh 21 / CoreTax delivery.</li>
-                <li><strong>OSS &amp; Systems:</strong> Iterating on <code>json-memory</code> (PyPI), <code>go-api-starter</code>, and 24/7 Go/Python trading pipelines.</li>
+                <li><strong>Hardest lesson:</strong> After a personal crypto bot lost 34% in 8 days and then printed a fake +1,989% recovery from a symbol-pricing bug, I stopped trusting unverified metrics and built strict A–D evidence grading (<a href="#philosophy">3 failure notes ↓</a>).</li>
                 <li><strong>2027 Goal:</strong> Turn regulated BPR governance and payment ops into repeatable, versioned engineering systems—while scaling multi-tenant Indonesian HRIS/payroll software for SMEs and open-source AI tooling outside banking hours.</li>
               </ul>
             </div>
@@ -264,7 +265,6 @@
               <button type="button" class="filter-btn" data-filter="fintech" aria-pressed="true">Fintech &amp; Enterprise</button>
               <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Trading</button>
               <button type="button" class="filter-btn" data-filter="oss" aria-pressed="false">Open Source</button>
-              <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
               <button type="button" class="filter-btn" data-filter="all" aria-pressed="false">All</button>
             </div>
           </div>
@@ -402,18 +402,18 @@
               </div>
               <h3 class="project-title">json-memory — Associative Recall for AI</h3>
               <p class="project-outcome">
-                Published Python library for storing and recalling AI agent memory in hierarchical JSON — cutting prompt injection size by 64–88% vs. prose memory in reproducible repo benchmarks (76.6% avg on complex queries, 83.7% at 50 facts).
+                Published Python library for injecting only query-relevant agent facts into LLM system prompts instead of dumping the full prose history every turn—cutting prompt payload by 64–88% against a full-prose baseline (588 → 138 chars avg on complex queries; 3,239 → 529 chars at 50 stored facts).
               </p>
               <div class="project-tags">
                 <span class="tag">Python</span>
                 <span class="tag">PyPI</span>
-                <span class="tag">64–88% Token Savings</span>
+                <span class="tag">64–88% vs. Full Prose</span>
               </div>
               <details class="case-details">
-                <summary>Benchmarks &amp; Architecture</summary>
+                <summary>Use Case, Baseline &amp; Architecture</summary>
                 <div class="case-details-body">
-                  <p><strong>How:</strong> Exact → normalized → fuzzy three-layer recall over dotted JSON paths, thread-safe atomic merges, schema validation, and OpenAI tool schema generation.</p>
-                  <p><strong>Proof:</strong> Reproducible <a href="https://github.com/dionchristian/json-memory/blob/main/BENCHMARK_RESULTS.md" target="_blank" rel="noopener noreferrer">benchmark results ↗</a> across 5 scenarios (<code>examples/smart_memory_demo.py</code>). Install with <code>pip install json-memory</code>.</p>
+                  <p><strong>Use case &amp; baseline:</strong> Built for chat/ops agents that otherwise re-send a full markdown profile on every turn; benchmarked against full-prose prompt injection across 5 reproducible scenarios in <a href="https://github.com/dionchristian/json-memory/blob/main/BENCHMARK_RESULTS.md" target="_blank" rel="noopener noreferrer">BENCHMARK_RESULTS.md ↗</a> (<code>examples/smart_memory_demo.py</code>).</p>
+                  <p><strong>How:</strong> Exact → normalized → fuzzy three-layer recall over dotted JSON paths, thread-safe atomic merges, schema validation, and OpenAI tool schema generation. Install with <code>pip install json-memory</code>.</p>
                 </div>
               </details>
             </article>
@@ -421,11 +421,11 @@
 
             <article class="project-card animate-on-scroll" data-category="ai">
               <div class="project-card-top">
-                <span class="project-label">Go · Live Trading</span>
+                <span class="project-label">Go · R&amp;D Execution Engine</span>
               </div>
               <h3 class="project-title">Algorithmic Trading System (Go + Binance)</h3>
               <p class="project-outcome">
-                Autonomous 24/7 execution engine trading 6 symbols with confidence-weighted entries, Kafka pipelines, and automated risk controls.
+                Personal R&amp;D Go execution engine wired to Binance API and Kafka across 6 crypto pairs—built to test 24/7 order routing, hard stop-loss/liquidation guards, and Telegram alerts under live market feeds (not an audited profit vehicle).
               </p>
 
               <div class="preview-frame">
@@ -452,11 +452,11 @@
               </div>
 
               <details class="case-details">
-                <summary>Architecture &amp; Impact</summary>
+                <summary>Architecture, Risk &amp; Honest P&amp;L</summary>
                 <div class="case-details-body">
-                  <p><strong>Challenge:</strong> Combine Smart Money on-chain signals (whale tracking, DeFi flows) with deterministic technical execution running 24/7 with hard risk limits.</p>
-                  <p><strong>Approach:</strong> Built a Go execution core connected to Binance API and Kafka event streams, scoring multi-source signals across SuperStrategy and breakout scanners.</p>
-                  <p><strong>Impact:</strong> Runs continuously across 6 pairs with hard stop-loss and liquidation guards, Telegram operational alerts, and replayable historical backtesting.</p>
+                  <p><strong>Challenge:</strong> Combine on-chain flow signals with deterministic 24/7 Go order execution under hard stop-loss and liquidation guards.</p>
+                  <p><strong>Approach:</strong> Built a Go execution core over Binance API and Kafka event streams with confidence-weighted sizing, hard stop-loss/liquidation cutoffs, Telegram operational alerts, and replayable backtesting.</p>
+                  <p><strong>Risk &amp; P&amp;L disclosure:</strong> Personal-capital R&amp;D system with no audited live alpha—its only clean 8-day live crypto window finished <strong>−34% across 74 trades</strong>, and a later fake +1,989% backtest proved to be a cross-symbol pricing bug (see <a href="#philosophy">What broke F1</a>). Value delivered is the 24/7 Go/Kafka execution and risk-guard architecture.</p>
                 </div>
               </details>
             </article>
@@ -491,20 +491,20 @@
               </div>
               <h3 class="project-title">Hybrid Enterprise Mail &amp; Audit Vault</h3>
               <p class="project-outcome">
-                Hybrid enterprise email architecture combining cloud productivity mail with self-hosted infrastructure, strict domain authentication, and immutable audit archiving.
+                Dual-delivery mail architecture pairing cloud productivity accounts with hardened self-hosted departmental mailboxes—enforcing SPF, DKIM, DMARC, and FCrDNS PTR alignment plus automated inbound/outbound audit archiving to keep per-seat cloud costs lean.
               </p>
               <div class="project-tags">
-                <span class="tag">Hybrid Mail</span>
-                <span class="tag">Email Security</span>
+                <span class="tag">Split-Delivery Mail</span>
                 <span class="tag">SPF / DKIM / DMARC</span>
-                <span class="tag">Audit Archiving</span>
+                <span class="tag">FCrDNS PTR</span>
+                <span class="tag">Audit Vault</span>
               </div>
               <details class="case-details">
                 <summary>Architecture &amp; Impact</summary>
                 <div class="case-details-body">
-                  <p><strong>Challenge:</strong> Provision departmental and staff mailboxes with audit-grade email retention and cloud-mail interoperability while keeping per-seat licensing lean.</p>
-                  <p><strong>Approach:</strong> Architected hybrid mail routing between cloud and hardened self-hosted infrastructure, enforced SPF/DKIM/DMARC and reverse-DNS authentication, and enabled automated retention archiving.</p>
-                  <p><strong>Impact:</strong> Verified external deliverability and established consistent inbound and outbound retention logging for audit readiness.</p>
+                  <p><strong>Challenge:</strong> Support departmental and staff mailboxes with immutable inbound/outbound retention and seamless cloud-mail interoperability without paying full commercial cloud licenses for every operational inbox.</p>
+                  <p><strong>Approach:</strong> Built hybrid mail routing between cloud productivity mail and a hardened self-hosted stack, enforced SPF/DKIM/DMARC and forward-confirmed reverse DNS (PTR), automated TLS certificate and DNSBL deliverability checks, and enabled centralized retention archiving.</p>
+                  <p><strong>Impact:</strong> Verified clean external deliverability (zero major blocklist hits) and unified inbound/outbound retention trails for regulatory and internal audit reviews while cutting recurring per-seat licensing spend.</p>
                 </div>
               </details>
             </article>
@@ -514,20 +514,19 @@
               </div>
               <h3 class="project-title">Hermes — Personal Ops &amp; Research Agent</h3>
               <p class="project-outcome">
-                Stateful Python orchestration agent bridging Telegram and Discord to shell, file, web, and vector-memory tools for repeatable research, code review, and server ops.
+                Chat-driven ops and research assistant in Telegram and Discord: message it to run read-only server health probes, review a repo diff, or look up internal docs with citations across 10K+ Qdrant chunks—backed by <a href="#json-memory">json-memory</a> (64–88% fewer prompt tokens) so multi-step sessions keep context.
               </p>
               <div class="project-tags">
                 <span class="tag">Python</span>
-                <span class="tag">Tool Loop</span>
-                <span class="tag">Qdrant RAG</span>
+                <span class="tag">Telegram / Discord</span>
+                <span class="tag">10K+ RAG Chunks</span>
                 <span class="tag">json-memory</span>
               </div>
               <details class="case-details">
-                <summary>Architecture &amp; Scope</summary>
+                <summary>Concrete Workflows &amp; Scope</summary>
                 <div class="case-details-body">
-                  <p><strong>Challenge:</strong> Stateless chat sessions lose context across multi-step server and research work, while injecting full transcripts bloats prompts.</p>
-                  <p><strong>Approach:</strong> Built a Python orchestration loop combining Qdrant vector search for document recall with structured JSON state memory, wired to shell, file, and web tools plus sub-agent delegation over Telegram and Discord.</p>
-                  <p><strong>Evidence boundary:</strong> Private operational assistant without a public end-to-end benchmark suite—its structured-memory layer was extracted, published, and benchmarked separately in <a href="#json-memory">json-memory</a> (64–88% prompt token savings).</p>
+                  <p><strong>Concrete example:</strong> Send a service check or policy question in Telegram → Hermes runs read-only health probes or queries the 10K+ chunk Qdrant index (sub-second lookup) → returns a source-cited summary and persists structured state in <code>json-memory</code> instead of re-sending raw chat logs.</p>
+                  <p><strong>Evidence boundary:</strong> Private operational assistant without a public end-to-end accuracy score—its retrieval and memory layers are measured individually (10K+ chunks sub-second lookup; reproducible 64–88% token reduction in <a href="#json-memory">json-memory</a>).</p>
                 </div>
               </details>
             </article>
@@ -538,7 +537,7 @@
               </div>
               <h3 class="project-title">Stock &amp; Crypto Walk-Forward Engine</h3>
               <p class="project-outcome">
-                Cost-aware research toolkit across IDX stocks, US equities, crypto, gold, and FX that defaults to <code>stand-aside</code> unless signals pass Brier-score calibration and round-trip cost gates.
+                Cost-aware research toolkit across IDX stocks, US equities, crypto, gold, and FX that defaults to <code>stand-aside</code> unless signals clear round-trip costs and Brier-score calibration (checking whether a “60% confidence” call actually wins 60% of the time).
               </p>
               <div class="project-tags">
                 <span class="tag">Python 3.12</span>
@@ -550,7 +549,7 @@
                 <summary>Methodology &amp; Baseline</summary>
                 <div class="case-details-body">
                   <p><strong>Challenge:</strong> Early LSTM and XGBoost prototypes looked flattering on naive backtests while hiding fees, overlapping return windows, and dirty OHLC feeds.</p>
-                  <p><strong>Approach:</strong> Rebuilt around non-overlapping 1-, 5-, and 22-session walk-forward evaluation requiring uptrend alignment, ≥55% smoothed probability, lower Brier score than base rate, and positive net return after explicit round-trip costs (<code>--cost-bps</code>)—paired with a deterministic paper ledger tracking T+2 settlement, fees, and offline replay.</p>
+                  <p><strong>Approach:</strong> Rebuilt around non-overlapping 1-, 5-, and 22-session walk-forward evaluation requiring uptrend alignment, ≥55% smoothed probability, lower Brier score (tighter probability accuracy) than the base rate, and positive net return after explicit round-trip costs (<code>--cost-bps</code>)—paired with a deterministic paper ledger tracking T+2 settlement, fees, and offline replay.</p>
                   <p><strong>Baseline reality check:</strong> On a 5-market 1-session historical check (<code>SPY</code>, <code>BBCA.JK</code>, <code>BTC-USD</code>, <code>GLD</code>, <code>GBPUSD=X</code>, after rejecting 8 invalid FX OHLC rows), all 5 returned <code>stand-aside</code>—proving the gate blocks negative-edge trades instead of forcing activity.</p>
                 </div>
               </details>
@@ -625,33 +624,6 @@
                 <summary>Architecture &amp; Purpose</summary>
                 <div class="case-details-body">
                   <p><strong>Why it exists:</strong> Cuts setup time for always-on Go services by baking in WebSocket handling, graceful shutdown, structured logging, and Docker builds before the first business endpoint is written.</p>
-                </div>
-              </details>
-            </article>
-
-            <article class="project-card animate-on-scroll" data-category="games">
-              <div class="project-card-top">
-                <span class="project-label">Multiplayer Game · Node.js / Socket.IO</span>
-                <div class="project-links">
-                  <a href="https://game.veludra.web.id/" target="_blank" rel="noopener noreferrer" class="project-ext-link" id="game-korporat-play">Controller ↗</a>
-                  <a href="https://game.veludra.web.id/host" target="_blank" rel="noopener noreferrer" class="project-ext-link" id="game-korporat-host">Host Arena ↗</a>
-                </div>
-              </div>
-              <h3 class="project-title">Perang Korporat — Office Party Strategy</h3>
-              <p class="project-outcome">
-                Jackbox-style dual-screen office battle game: laptop/projector host arena synced live with mobile phone controllers via 4-letter room code or QR, zero app download.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Node.js</span>
-                <span class="tag">Socket.IO</span>
-                <span class="tag">10 Divisions</span>
-                <span class="tag">Dual-Screen</span>
-              </div>
-              <details class="case-details">
-                <summary>Mechanics &amp; Architecture</summary>
-                <div class="case-details-body">
-                  <p><strong>Gameplay:</strong> 10 corporate divisions compete across a shared office map with shrinking <em>Zona Efisiensi</em> budget-cut rounds, <em>Lembur Bareng</em> team coordination, and <em>Serikat Pengawas</em> spectator actions.</p>
-                  <p><strong>Delivery:</strong> Built separate phone controller and host arena views with real-time Socket.IO room sync, wall-aware direction locking, and built-in game audio cues.</p>
                 </div>
               </details>
             </article>
@@ -887,12 +859,13 @@
               <h2 class="section-heading" id="philosophy-title">How I think, and why I build</h2>
               <div class="story-copy">
                 <p>
-                  <strong>Why banking:</strong> I didn’t enter fintech through a big tech accelerator. I spent five years
-                  as a computer teacher and vice principal in Sukabumi, watching non-technical staff wrestle with paper
-                  workflows because enterprise software wasn’t built for lean teams. Indonesia’s rural banks (BPRs) face
-                  that exact gap at much higher stakes—serving local savers and borrowers while meeting national SNAP/QRIS
-                  standards and OJK cybersecurity rules without massive IT departments. Closing that infrastructure gap is
-                  what pulled me into LOXA Digital and now into leading IT governance at Bank VARIA.
+                  <strong>Why banking:</strong> My turning point wasn’t a fintech accelerator—it was spending five years as
+                  a computer teacher and vice principal at SMAS Advent Sukabumi, where I built the school’s management
+                  system from scratch and eliminated 80% of manual grading paperwork for non-technical staff. When a school
+                  drowns in spreadsheets, teachers lose weekends; when an Indonesian rural bank (BPR) does, local savers,
+                  borrowers, and OJK audits are on the line. Seeing that same infrastructure gap at much higher stakes—lean
+                  teams expected to run SNAP/QRIS rails and modern cybersecurity without 200-person IT departments—is what
+                  pulled me into LOXA Digital and now into leading IT governance at Bank VARIA.
                 </p>
                 <p>
                   <strong>2027 vision:</strong> Prove at scale that lean Indonesian institutions—regulated BPRs and growing
@@ -978,10 +951,11 @@
           <div class="contact-box animate-on-scroll">
             <div class="contact-copy">
               <span class="section-kicker">Contact</span>
-              <h2>Open for advisory &amp; technical reviews.</h2>
+              <h2>Got a messy system? Let’s talk.</h2>
               <p>
-                Available for technical advisory, architecture reviews, and engineering partnerships.
-                Specializing in HRIS, automation, and AI systems. (Not available for regulated banking projects.)
+                I enjoy untangling brittle workflows, reviewing tricky systems, and partnering on
+                HRIS, automation, and practical AI builds. No pitch deck required—send a quick note
+                with what’s broken or what you’re building. (Non-banking projects only while I serve full-time at Bank VARIA.)
               </p>
             </div>
 
