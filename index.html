@@ -31,7 +31,7 @@
     />
 
     <link rel="stylesheet" href="style.css?v=3.4" />
-    <script defer src="script.js?v=3.2"></script>
+    <script defer src="script.js?v=3.3"></script>
 
     <script>
       (function () {
@@ -236,17 +236,17 @@
                 </li>
                 <li class="activity-item">
                   <div class="activity-top">
-                    <a href="https://github.com/dionchristian/Ok-Means" target="_blank" rel="noopener noreferrer" class="activity-repo">Ok-Means</a>
-                    <time class="activity-time" datetime="2026-12-05">Dec 2026</time>
-                  </div>
-                  <p class="activity-desc">K-Means clustering algorithm implementation in Java with visualization.</p>
-                </li>
-                <li class="activity-item">
-                  <div class="activity-top">
                     <a href="https://github.com/dionchristian/json-memory" target="_blank" rel="noopener noreferrer" class="activity-repo">json-memory</a>
                     <time class="activity-time" datetime="2026-11-18">Nov 2026</time>
                   </div>
                   <p class="activity-desc">Python library for structured AI agent memory — 64–88% prompt token savings in repo benchmarks.</p>
+                </li>
+                <li class="activity-item">
+                  <div class="activity-top">
+                    <a href="https://github.com/dionchristian/go-api-starter" target="_blank" rel="noopener noreferrer" class="activity-repo">go-api-starter</a>
+                    <time class="activity-time" datetime="2026-04-17">Apr 2026</time>
+                  </div>
+                  <p class="activity-desc">Go 1.22 reference architecture for HTTP/WebSocket services (~15MB Docker, SIGTERM draining, /healthz &amp; /readyz).</p>
                 </li>
               </ul>
             </div>
@@ -610,20 +610,21 @@
                   <a href="https://github.com/dionchristian/go-api-starter" target="_blank" rel="noopener noreferrer" class="project-ext-link" id="os-go-github">GitHub ↗</a>
                 </div>
               </div>
-              <h3 class="project-title">go-api-starter</h3>
+              <h3 class="project-title">go-api-starter — Go Service Reference Architecture</h3>
               <p class="project-outcome">
-                Opinionated Go service baseline for always-on HTTP and WebSocket workloads — pairing graceful shutdown, structured logging, and Docker packaging so new services ship observable from day one.
+                Open-source Go 1.22 reference architecture extracted from real-time trading and fintech backends—combining domain/service/handler layering, a WebSocket hub, SIGTERM connection draining, JSON correlation-ID logs, and a ~15MB multi-stage Docker build.
               </p>
               <div class="project-tags">
-                <span class="tag">Go</span>
-                <span class="tag">WebSocket</span>
-                <span class="tag">Graceful Shutdown</span>
-                <span class="tag">Docker</span>
+                <span class="tag">Go 1.22</span>
+                <span class="tag">WebSocket Hub</span>
+                <span class="tag">~15MB Docker</span>
+                <span class="tag">SIGTERM Drain</span>
               </div>
               <details class="case-details">
-                <summary>Architecture &amp; Purpose</summary>
+                <summary>Architecture &amp; Operational Guards</summary>
                 <div class="case-details-body">
-                  <p><strong>Why it exists:</strong> Cuts setup time for always-on Go services by baking in WebSocket handling, graceful shutdown, structured logging, and Docker builds before the first business endpoint is written.</p>
+                  <p><strong>Problem solved:</strong> Early real-time Go services repeated the same deploy failure modes—dropped WebSocket clients on restarts, untraceable request logs, and oversized container images.</p>
+                  <p><strong>Design:</strong> Enforces clean <code>handler → service → model</code> boundaries with interface-injected dependencies, a bidirectional <code>/ws</code> hub, CORS/rate-limit/request-ID/recovery middleware, <code>/healthz</code> &amp; <code>/readyz</code> probes, and configurable graceful draining (<code>SHUTDOWN_TIMEOUT</code>).</p>
                 </div>
               </details>
             </article>
@@ -951,11 +952,11 @@
           <div class="contact-box animate-on-scroll">
             <div class="contact-copy">
               <span class="section-kicker">Contact</span>
-              <h2>Got a messy system? Let’s talk.</h2>
+              <h2>Got a spreadsheet pretending to be a database? Let’s talk.</h2>
               <p>
-                I enjoy untangling brittle workflows, reviewing tricky systems, and partnering on
-                HRIS, automation, and practical AI builds. No pitch deck required—send a quick note
-                with what’s broken or what you’re building. (Non-banking projects only while I serve full-time at Bank VARIA.)
+                I enjoy untangling brittle workflows, reviewing systems held together by duct tape and cron jobs,
+                and partnering on HRIS, automation, and practical AI builds. No 40-slide pitch deck required—just send
+                a quick note with what’s on fire (or what you’d rather not wake up at 3am for). Non-banking projects only while I serve full-time at Bank VARIA.
               </p>
             </div>
 

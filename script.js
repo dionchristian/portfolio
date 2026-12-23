@@ -168,9 +168,13 @@
     // Progressive enhancement: live public GitHub activity in #now
     const activityList = document.getElementById("gh-activity-list");
     const feedStatus = document.getElementById("gh-feed-status");
-    const GH_CACHE_KEY = "gh_latest_repos_v1";
+    const GH_CACHE_KEY = "gh_latest_repos_v2";
     const GH_CACHE_TTL_MS = 600000;
-    const GH_ENDPOINT = "https://api.github.com/users/dionchristian/repos?sort=pushed&per_page=6";
+    const GH_ENDPOINT = "https://api.github.com/users/dionchristian/repos?sort=pushed&per_page=10";
+    const EXCLUDED_REPOS = {
+      "ok-means": true,
+      "nextjs-geist-font-example": true,
+    };
 
     function formatRelativeTime(isoString, nowMs) {
       const ts = Date.parse(isoString);
@@ -192,6 +196,7 @@
             !repo.fork &&
             typeof repo.name === "string" &&
             repo.name.trim().length > 0 &&
+            !EXCLUDED_REPOS[repo.name.trim().toLowerCase()] &&
             typeof repo.html_url === "string" &&
             repo.html_url.indexOf("https://github.com/") === 0
           );
