@@ -30,7 +30,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=3.3" />
+    <link rel="stylesheet" href="style.css?v=3.4" />
     <script defer src="script.js?v=3.2"></script>
 
     <script>
@@ -85,7 +85,7 @@
             <li><a href="#work" class="nav-link" id="nav-work-lnk">Work</a></li>
             <li><a href="#capabilities" class="nav-link" id="nav-strengths-lnk">Capabilities</a></li>
             <li><a href="#journey" class="nav-link" id="nav-journey-lnk">Experience</a></li>
-            <li><a href="#philosophy" class="nav-link" id="nav-philosophy-lnk">Philosophy</a></li>
+            <li><a href="#philosophy" class="nav-link" id="nav-philosophy-lnk">How I Think</a></li>
             <li><a href="#contact" class="nav-link" id="nav-contact-lnk">Contact</a></li>
           </ul>
         </nav>
@@ -136,7 +136,7 @@
           <li><a href="#work">Work</a></li>
           <li><a href="#capabilities">Capabilities</a></li>
           <li><a href="#journey">Experience</a></li>
-          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#philosophy">How I Think</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -155,8 +155,8 @@
               <p class="hero-name">Dion Christian</p>
               <h1>IT Executive Officer &amp; Full-Stack Engineer <span class="headline-divider">|</span> <span class="highlight">Digital Banking, Payments &amp; IT Governance</span></h1>
               <p class="hero-subtitle">
-                As Pejabat Eksekutif for IT at Bank VARIA, I oversee technology governance and VariaGo operations.
-                At LOXA Digital, I led delivery of VariaGo mobile banking and built its integrations for SNAP virtual accounts and QRIS.
+                Former teacher turned banking engineer — now Pejabat Eksekutif for IT at Bank VARIA, turning regulated governance and rural-banking operations into reliable software.
+                Previously led VariaGo mobile banking and SNAP VA/QRIS integrations at LOXA Digital.
               </p>
               <div class="hero-cta">
                 <a href="#work" class="btn btn-primary" id="hero-btn-work">View case studies <span aria-hidden="true">↓</span></a>
@@ -244,7 +244,7 @@
                     <a href="https://github.com/dionchristian/json-memory" target="_blank" rel="noopener noreferrer" class="activity-repo">json-memory</a>
                     <time class="activity-time" datetime="2026-11-18">Nov 2026</time>
                   </div>
-                  <p class="activity-desc">Zero-dependency Python library for hierarchical associative AI agent memory.</p>
+                  <p class="activity-desc">Python library for structured AI agent memory — 64–88% prompt token savings in repo benchmarks.</p>
                 </li>
               </ul>
             </div>
@@ -393,18 +393,18 @@
               </div>
               <h3 class="project-title">json-memory — Associative Recall for AI</h3>
               <p class="project-outcome">
-                I created and published this Python library for storing and recalling agent memory in hierarchical JSON. It supports exact, normalized, and fuzzy matching with no runtime dependencies.
+                Published Python library for storing and recalling AI agent memory in hierarchical JSON — cutting prompt injection size by 64–88% vs. prose memory in reproducible repo benchmarks (76.6% avg on complex queries, 83.7% at 50 facts).
               </p>
               <div class="project-tags">
                 <span class="tag">Python</span>
                 <span class="tag">PyPI</span>
-                <span class="tag">Zero Deps</span>
+                <span class="tag">64–88% Token Savings</span>
               </div>
               <details class="case-details">
-                <summary>Architecture &amp; Impact</summary>
+                <summary>Benchmarks &amp; Architecture</summary>
                 <div class="case-details-body">
-                  <p><strong>How:</strong> Implements exact → normalized → fuzzy three-layer stemming, thread-safe atomic merges, schema validation, and OpenAI tool schema generation.</p>
-                  <p>Install the published package with <code>pip install json-memory</code>.</p>
+                  <p><strong>How:</strong> Exact → normalized → fuzzy three-layer recall over dotted JSON paths, thread-safe atomic merges, schema validation, and OpenAI tool schema generation.</p>
+                  <p><strong>Proof:</strong> Reproducible <a href="https://github.com/dionchristian/json-memory/blob/main/BENCHMARK_RESULTS.md" target="_blank" rel="noopener noreferrer">benchmark results ↗</a> across 5 scenarios (<code>examples/smart_memory_demo.py</code>). Install with <code>pip install json-memory</code>.</p>
                 </div>
               </details>
             </article>
@@ -647,33 +647,6 @@
               </details>
             </article>
 
-            <article class="project-card animate-on-scroll" data-category="games">
-              <div class="project-card-top">
-                <span class="project-label">Multiplayer Game · Socket.IO / PWA</span>
-                <div class="project-links">
-                  <a href="https://monopoly.veludra.web.id/" target="_blank" rel="noopener noreferrer" class="project-ext-link" id="game-kavling-play">Play Live ↗</a>
-                </div>
-              </div>
-              <h3 class="project-title">Juragan Kavling — Bekasi Raya Board Game</h3>
-              <p class="project-outcome">
-                Zero-signup browser PWA for 2–6 players demonstrating real-time WebSocket state sync, live anti-snipe auctions, and multi-skin theming — built as a playable proof of frictionless onboarding for interactive brand or team activations.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Socket.IO</span>
-                <span class="tag">PWA</span>
-                <span class="tag">2–6 Players</span>
-                <span class="tag">3 Visual Themes</span>
-              </div>
-              <details class="case-details">
-                <summary>Mechanics &amp; Business Value</summary>
-                <div class="case-details-body">
-                  <p><strong>Gameplay:</strong> Bekasi-themed property monopolies (up to 5× rent), anti-snipe live auctions (+2s extension on last-second bids), and <em>Poin Dendam</em> comeback mechanics.</p>
-                  <p><strong>Delivery:</strong> Installable web PWA with 4-letter room matchmaking, switchable <em>Pasar</em>, <em>Classic</em>, and <em>City</em> skins, and <code>localStorage</code> session recovery.</p>
-                  <p><strong>Business transfer:</strong> Proves the same low-friction architecture used in branded event activations and live-bidding apps — no app-store install, resilient reconnects, and white-label skinning on one rules engine.</p>
-                </div>
-              </details>
-            </article>
-
           </div>
 
           <div class="work-footer-cta animate-on-scroll">
@@ -896,23 +869,31 @@
         </div>
       </section>
 
-      <!-- Engineering Philosophy -->
-      <section class="section-band" id="philosophy" aria-label="Engineering Philosophy">
+      <!-- Story, Operating Model & Real Failures -->
+      <section class="section-band" id="philosophy" aria-labelledby="philosophy-title">
         <div class="container">
           <div class="philosophy-grid">
             <div class="philosophy-sticky animate-on-scroll">
-              <span class="section-kicker">Principles</span>
-              <h2 class="section-heading">Engineering Philosophy</h2>
-              <blockquote class="philosophy-quote">
-                "The best code is the code that ships, stays running, and doesn't wake
-                you up at 3am. I optimize for production reliability over architectural
-                purity — real users care whether it works."
-              </blockquote>
+              <span class="section-kicker">Story &amp; Direction</span>
+              <h2 class="section-heading" id="philosophy-title">How I think, and why I build</h2>
+              <div class="story-copy">
+                <p>
+                  I didn’t start in corporate banking. I spent five years as a computer teacher and vice principal
+                  in Sukabumi, where good software meant one thing: non-technical staff actually trusted it enough
+                  to put down paper. That instinct pulled me into Indonesia’s rural banking (BPR) ecosystem at LOXA Digital
+                  — building mobile banking and SNAP/QRIS rails — and into serving as IT Executive Officer at Bank VARIA.
+                </p>
+                <p>
+                  <strong>Where I’m heading:</strong> closing the gap between regulated governance and real engineering —
+                  treating policies, risk registers, and decisions like versioned, tested code, and helping BPRs and
+                  operational teams modernize without fragile hacks or compliance theater.
+                </p>
+              </div>
 
               <figure class="telemetry-anchor" aria-hidden="true">
                 <div class="telemetry-head">
-                  <span class="telemetry-label"><span class="live-dot"></span>Observability loop</span>
-                  <span class="telemetry-meta">logs · probes · alerts</span>
+                  <span class="telemetry-label"><span class="live-dot"></span>Evidence &amp; verification loop</span>
+                  <span class="telemetry-meta">logs · probes · audits</span>
                 </div>
                 <svg class="telemetry-svg" viewBox="0 0 360 76" fill="none">
                   <line x1="0" y1="22" x2="360" y2="22" class="telemetry-grid" />
@@ -923,50 +904,57 @@
               </figure>
             </div>
 
-            <ol class="approach-list animate-on-scroll">
-              <li class="approach-step">
-                <span class="step-num">01</span>
-                <div class="step-body">
-                  <strong>Start with the failure mode</strong>
-                  <span>Map blast radius, compliance boundaries, and recovery paths before writing features.</span>
-                </div>
-              </li>
-              <li class="approach-step">
-                <span class="step-num">02</span>
-                <div class="step-body">
-                  <strong>Pick boring technology for critical paths</strong>
-                  <span>Go for execution engines, PostgreSQL for ledgers, proven patterns for auth — keep experiments off the critical path.</span>
-                </div>
-              </li>
-              <li class="approach-step">
-                <span class="step-num">03</span>
-                <div class="step-body">
-                  <strong>Build observability from day one</strong>
-                  <span>Structured logs, health checks, and telemetry go live before the first external user arrives.</span>
-                </div>
-              </li>
-              <li class="approach-step">
-                <span class="step-num">04</span>
-                <div class="step-body">
-                  <strong>Own the full lifecycle</strong>
-                  <span>Design, build, deploy, monitor, and debug in production — no throwing code over the wall.</span>
-                </div>
-              </li>
-              <li class="approach-step">
-                <span class="step-num">05</span>
-                <div class="step-body">
-                  <strong>Ship first, optimize on real load</strong>
-                  <span>Production telemetry beats speculative tuning; measure real bottlenecks before optimizing.</span>
-                </div>
-              </li>
-              <li class="approach-step">
-                <span class="step-num">06</span>
-                <div class="step-body">
-                  <strong>Enforce quality gates</strong>
-                  <span>Automated checks, edge-case guards, and production alerting catch regressions early.</span>
-                </div>
-              </li>
-            </ol>
+            <div class="approach-column animate-on-scroll">
+              <h3 class="approach-group-label">Operating rules</h3>
+              <ol class="approach-list">
+                <li class="approach-step">
+                  <span class="step-num">01</span>
+                  <div class="step-body">
+                    <strong>Grade every claim by its raw evidence</strong>
+                    <span>Every experiment and operational finding carries an explicit confidence tier — from committed live records down to unverified notes. A prototype, backtest, or meeting remark never gets promoted to “approved” without authoritative proof.</span>
+                  </div>
+                </li>
+                <li class="approach-step">
+                  <span class="step-num">02</span>
+                  <div class="step-body">
+                    <strong>Treat institutional knowledge like tested code</strong>
+                    <span>Separate active truth from historical archives, run automated validators over governance docs, and put high-stakes trade-offs through blind peer review where a compliance failure vetoes any commercial score.</span>
+                  </div>
+                </li>
+                <li class="approach-step">
+                  <span class="step-num">03</span>
+                  <div class="step-body">
+                    <strong>Never weaken security perimeters for a quick fix</strong>
+                    <span>When production breaks, isolate the fault at the origin instead of disabling WAFs, origin masking, or access controls just to make alerts turn green.</span>
+                  </div>
+                </li>
+              </ol>
+
+              <h3 class="approach-group-label approach-group-label-spaced">What broke &amp; what changed</h3>
+              <ol class="approach-list">
+                <li class="approach-step">
+                  <span class="step-num step-num-fail">F1</span>
+                  <div class="step-body">
+                    <strong>The “+1,989%” crypto bot mirage</strong>
+                    <span>My crypto bot lost 34% across 74 trades in its only clean 8-day window, then printed a fake +1,989% recovery caused by pricing one symbol with another symbol’s feed. <em>Changed:</em> built a strict A–D evidence grading ledger so flattering charts never outrun audited raw data.</span>
+                  </div>
+                </li>
+                <li class="approach-step">
+                  <span class="step-num step-num-fail">F2</span>
+                  <div class="step-body">
+                    <strong>A real backtest with zero live proof</strong>
+                    <span>Across 8 equity research attempts, I narrowed to one IDX pre-open strategy (+0.68%/trade, t=2.37), froze it for paper validation — and never committed the database or fill logs. <em>Changed:</em> downgraded my own best result to Grade C (“claim, not reproducible”) and stopped counting unlogged runs as progress.</span>
+                  </div>
+                </li>
+                <li class="approach-step">
+                  <span class="step-num step-num-fail">F3</span>
+                  <div class="step-body">
+                    <strong>Green pings on a silently hung mail host</strong>
+                    <span>Hit a cloud outage where ICMP ping showed 0% loss and TCP handshakes completed normally, yet zero SMTP or SSH banners ever returned. <em>Changed:</em> stopped trusting shallow port checks in favor of protocol-level probes and multi-vantage monitoring while keeping security perimeters intact.</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -977,10 +965,10 @@
           <div class="contact-box animate-on-scroll">
             <div class="contact-copy">
               <span class="section-kicker">Contact</span>
-              <h2>Let's talk architecture &amp; reliability.</h2>
+              <h2>Open for advisory &amp; technical reviews.</h2>
               <p>
-                Open to technical advisory, architecture reviews, and independent engineering discussions
-                across HRIS, automation, and AI systems — outside regulated banking conflicts.
+                Available for part-time advisory, system reviews, and independent builds
+                in HRIS, automation, and AI — non-banking engagements only while I serve full-time at Bank VARIA.
               </p>
             </div>
 

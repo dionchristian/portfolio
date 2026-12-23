@@ -1208,6 +1208,44 @@ section {
   line-height: 1.7;
 }
 
+.story-copy {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.story-copy strong {
+  color: var(--text);
+}
+
+.approach-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.approach-group-label-spaced {
+  margin-top: 2rem;
+}
+
+.step-body em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.step-num-fail {
+  color: var(--text-muted);
+}
+
 .telemetry-anchor {
   margin-top: 1.5rem;
   padding: 0.9rem 1rem;
