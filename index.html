@@ -360,24 +360,32 @@
             </article>
 
             <article class="project-card animate-on-scroll" id="hris-payroll" data-category="fintech">
-              <p class="project-label">Indonesian payroll automation</p>
+              <p class="project-label">Indonesian payroll &amp; tax compliance</p>
               <h3 class="project-title">HRIS Payroll</h3>
-              <p class="project-outcome">An on-premises HR and payroll system for Indonesian employers.</p>
+              <p class="project-outcome">Multi-tenant Indonesian HR and payroll platform replacing spreadsheet tax math with audited PPh 21, BPJS, and DJP CoreTax BPMP XML generation.</p>
               <div class="case-facts">
-                <p><strong>What I built.</strong> The payroll app, automated PPh 21 income tax and BPJS contribution calculations, and CoreTax BPMP XML export.</p>
-                <p><strong>Outcome.</strong> The app calculates PPh 21 tax and BPJS contributions from payroll inputs and exports CoreTax XML, replacing separate spreadsheet calculations for those items.</p>
+                <p><strong>Challenge.</strong> Indonesian payroll teams reconcile changing PPh 21 tax brackets, BPJS Kesehatan/Ketenagakerjaan splits, and CoreTax XML schemas across brittle spreadsheets—while an initial single-tenant on-premise deployment needed to evolve into a reusable multi-tenant SaaS codebase.</p>
+                <p><strong>What I built.</strong> Full-stack TypeScript platform (Express + Prisma + PostgreSQL 15 API, React 18 + Vite + Zustand frontend, Docker Compose) with automated PPh 21/BPJS engines, CoreTax BPMP XML export, strict <code>company_id</code> tenant isolation, soft deletes, and row-level audit trails.</p>
+                <p><strong>Outcome.</strong> Consolidated payroll calculation and CoreTax filing export into one audited pipeline, then generalized the single-tenant foundation into a multi-tenant SaaS architecture without rewriting the compliance core.</p>
               </div>
               <figure class="case-flow">
-                <figcaption>Payroll workflow</figcaption>
+                <figcaption>Payroll &amp; compliance pipeline</figcaption>
                 <ol class="flow-steps">
-                  <li>Payroll inputs</li>
-                  <li>PPh 21 &amp; BPJS calculations</li>
-                  <li>CoreTax BPMP export</li>
+                  <li>Validated payroll inputs</li>
+                  <li>PPh 21 &amp; BPJS engine</li>
+                  <li>CoreTax BPMP XML export</li>
                 </ol>
               </figure>
               <div class="project-tags">
-                <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span>
+                <span class="tag">React 18</span><span class="tag">Express / Prisma</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL 15</span>
               </div>
+              <details class="case-details">
+                <summary>Security &amp; multi-tenant controls</summary>
+                <div class="case-details-body">
+                  <p><strong>Isolation &amp; auditability:</strong> Every business table enforces <code>company_id</code> scoping, soft deletes (<code>deleted_at</code>), server-side Joi validation, and <code>created_by</code>/<code>updated_by</code> audit trails.</p>
+                  <p><strong>Auth &amp; abuse guards:</strong> JWT access/refresh rotation, 5-attempt account lockout (30-minute cooldown), and 6 dedicated rate limiters across login, registration, token refresh, password reset, uploads, and global API traffic.</p>
+                </div>
+              </details>
             </article>
           </div>
 
@@ -503,46 +511,46 @@
               <div class="project-card-top">
                 <span class="project-label">AI Agents · Python</span>
               </div>
-              <h3 class="project-title">Hermes — Autonomous AI Agent</h3>
+              <h3 class="project-title">Hermes — Personal Ops &amp; Research Agent</h3>
               <p class="project-outcome">
-                Handles 200+ tool calls per session with 95%+ success rate across research, code review, server ops, and trading automation.
+                Stateful Python orchestration agent bridging Telegram and Discord to shell, file, web, and vector-memory tools for repeatable research, code review, and server ops.
               </p>
               <div class="project-tags">
                 <span class="tag">Python</span>
-                <span class="tag">AI Agents</span>
-                <span class="tag">RAG</span>
-                <span class="tag">Qdrant</span>
+                <span class="tag">Tool Loop</span>
+                <span class="tag">Qdrant RAG</span>
+                <span class="tag">json-memory</span>
               </div>
               <details class="case-details">
-                <summary>Architecture &amp; Impact</summary>
+                <summary>Architecture &amp; Scope</summary>
                 <div class="case-details-body">
-                  <p><strong>Challenge:</strong> Move beyond stateless chatbots into a production agent with durable memory, 30+ integrations, and sub-agent delegation.</p>
-                  <p><strong>Approach:</strong> Built a Python orchestration loop over Qdrant RAG memory with terminal, file, and web tooling plus multi-platform Telegram/Discord interfaces.</p>
-                  <p><strong>Impact:</strong> Reliably executes long multi-step workflows (200+ tool calls/session) across operational and research tasks.</p>
+                  <p><strong>Challenge:</strong> Stateless chat sessions lose context across multi-step server and research work, while injecting full transcripts bloats prompts.</p>
+                  <p><strong>Approach:</strong> Built a Python orchestration loop combining Qdrant vector search for document recall with structured JSON state memory, wired to shell, file, and web tools plus sub-agent delegation over Telegram and Discord.</p>
+                  <p><strong>Evidence boundary:</strong> Private operational assistant without a public end-to-end benchmark suite—its structured-memory layer was extracted, published, and benchmarked separately in <a href="#json-memory">json-memory</a> (64–88% prompt token savings).</p>
                 </div>
               </details>
             </article>
 
             <article class="project-card animate-on-scroll" data-category="ai">
               <div class="project-card-top">
-                <span class="project-label">AI / ML · Quantitative</span>
+                <span class="project-label">Quant Research · Python</span>
               </div>
-              <h3 class="project-title">Stock &amp; Crypto Prediction Engine</h3>
+              <h3 class="project-title">Stock &amp; Crypto Walk-Forward Engine</h3>
               <p class="project-outcome">
-                Quantitative signal pipeline combining LSTM sequence models and XGBoost classifiers with scheduled daily retraining and backtest evaluation.
+                Cost-aware research toolkit across IDX stocks, US equities, crypto, gold, and FX that defaults to <code>stand-aside</code> unless signals pass Brier-score calibration and round-trip cost gates.
               </p>
               <div class="project-tags">
-                <span class="tag">Python</span>
-                <span class="tag">LSTM</span>
-                <span class="tag">XGBoost</span>
-                <span class="tag">Backtesting</span>
+                <span class="tag">Python 3.12</span>
+                <span class="tag">Walk-Forward</span>
+                <span class="tag">Brier Calibration</span>
+                <span class="tag">T+2 Paper Ledger</span>
               </div>
               <details class="case-details">
-                <summary>Architecture &amp; Impact</summary>
+                <summary>Methodology &amp; Baseline</summary>
                 <div class="case-details-body">
-                  <p><strong>Challenge:</strong> Generate actionable risk-adjusted directional signals for both equities and crypto rather than unvalidated chart overlays.</p>
-                  <p><strong>Approach:</strong> Paired time-series LSTM models with feature-engineered XGBoost classifiers trained on historical OHLCV data, evaluated across multi-window historical backtests before paper and live rollout.</p>
-                  <p><strong>Impact:</strong> Automated daily feature generation, model retraining, and structured signal scoring consumed by downstream Go execution services.</p>
+                  <p><strong>Challenge:</strong> Early LSTM and XGBoost prototypes looked flattering on naive backtests while hiding fees, overlapping return windows, and dirty OHLC feeds.</p>
+                  <p><strong>Approach:</strong> Rebuilt around non-overlapping 1-, 5-, and 22-session walk-forward evaluation requiring uptrend alignment, ≥55% smoothed probability, lower Brier score than base rate, and positive net return after explicit round-trip costs (<code>--cost-bps</code>)—paired with a deterministic paper ledger tracking T+2 settlement, fees, and offline replay.</p>
+                  <p><strong>Baseline reality check:</strong> On a 5-market 1-session historical check (<code>SPY</code>, <code>BBCA.JK</code>, <code>BTC-USD</code>, <code>GLD</code>, <code>GBPUSD=X</code>, after rejecting 8 invalid FX OHLC rows), all 5 returned <code>stand-aside</code>—proving the gate blocks negative-edge trades instead of forcing activity.</p>
                 </div>
               </details>
             </article>
@@ -967,8 +975,8 @@
               <span class="section-kicker">Contact</span>
               <h2>Open for advisory &amp; technical reviews.</h2>
               <p>
-                Available for part-time advisory, system reviews, and independent builds
-                in HRIS, automation, and AI — non-banking engagements only while I serve full-time at Bank VARIA.
+                Available for technical advisory, architecture reviews, and engineering partnerships.
+                Specializing in HRIS, automation, and AI systems. (Not available for regulated banking projects.)
               </p>
             </div>
 
