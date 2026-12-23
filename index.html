@@ -30,8 +30,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=3.2" />
-    <script defer src="script.js?v=3.1"></script>
+    <link rel="stylesheet" href="style.css?v=3.3" />
+    <script defer src="script.js?v=3.2"></script>
 
     <script>
       (function () {
@@ -81,6 +81,7 @@
 
         <nav aria-label="Main Navigation">
           <ul class="nav-links">
+            <li><a href="#now" class="nav-link" id="nav-now-lnk">Now</a></li>
             <li><a href="#work" class="nav-link" id="nav-work-lnk">Work</a></li>
             <li><a href="#capabilities" class="nav-link" id="nav-strengths-lnk">Capabilities</a></li>
             <li><a href="#journey" class="nav-link" id="nav-journey-lnk">Experience</a></li>
@@ -131,6 +132,7 @@
 
       <div class="mobile-nav-drawer" id="mobile-nav-drawer">
         <ul class="mobile-nav-links">
+          <li><a href="#now">Now</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#capabilities">Capabilities</a></li>
           <li><a href="#journey">Experience</a></li>
@@ -146,6 +148,10 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-text">
+              <div class="hero-status" aria-label="Current availability">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>IT PE · Bank VARIA &middot; Advisory open (non-bank)</span>
+              </div>
               <p class="hero-name">Dion Christian</p>
               <h1>IT Executive Officer &amp; Full-Stack Engineer <span class="headline-divider">|</span> <span class="highlight">Digital Banking, Payments &amp; IT Governance</span></h1>
               <p class="hero-subtitle">
@@ -171,6 +177,76 @@
                 <span>Bank VARIA</span>
                 <span>West Jakarta, Indonesia</span>
               </div>
+            </div>
+          </div>
+
+          <dl class="hero-stats" aria-label="Verified engineering highlights">
+            <div class="hero-stat">
+              <dt>OpenBankPlus platform</dt>
+              <dd>200+ BPRs</dd>
+            </div>
+            <div class="hero-stat">
+              <dt>Monthly platform volume</dt>
+              <dd>100K+ txns</dd>
+            </div>
+            <div class="hero-stat">
+              <dt>24/7 Go trading engine</dt>
+              <dd>6 live pairs</dd>
+            </div>
+            <div class="hero-stat">
+              <dt>Engineering &amp; IT ops</dt>
+              <dd>8+ years</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Now & Live Momentum -->
+      <section class="section-band now-band" id="now" aria-labelledby="now-title">
+        <div class="container">
+          <div class="now-grid animate-on-scroll">
+            <div class="now-panel">
+              <div class="now-panel-head">
+                <span class="section-kicker now-kicker"><span class="live-dot" aria-hidden="true"></span>Now · Dec 2026</span>
+                <span class="feed-badge">West Jakarta</span>
+              </div>
+              <h2 class="now-heading" id="now-title">Current focus</h2>
+              <ul class="now-list">
+                <li><strong>Bank VARIA (IT PE):</strong> Overseeing VariaGo &amp; SNAP/QRIS gateway ops, RBAC reviews, DR drills, and POJK 34/2025 &amp; UU PDP readiness.</li>
+                <li><strong>LOXA Digital (Advisory):</strong> Architecture reviews for OpenBankPlus modules and Indonesian HRIS PPh 21 / CoreTax delivery.</li>
+                <li><strong>OSS &amp; Systems:</strong> Iterating on <code>json-memory</code> (PyPI), <code>go-api-starter</code>, and 24/7 Go/Python trading pipelines.</li>
+              </ul>
+            </div>
+
+            <div class="now-panel">
+              <div class="now-panel-head">
+                <span class="section-kicker now-kicker">Latest on GitHub</span>
+                <span class="feed-badge" id="gh-feed-status">Public repos</span>
+              </div>
+              <h3 class="now-heading">Recent public pushes</h3>
+              <ul class="activity-list" id="gh-activity-list">
+                <li class="activity-item">
+                  <div class="activity-top">
+                    <a href="https://github.com/dionchristian/portfolio" target="_blank" rel="noopener noreferrer" class="activity-repo">portfolio</a>
+                    <time class="activity-time" datetime="2026-12-23">Dec 2026</time>
+                  </div>
+                  <p class="activity-desc">Portfolio &amp; case studies — digital banking, payments, IT governance, and AI/ML.</p>
+                </li>
+                <li class="activity-item">
+                  <div class="activity-top">
+                    <a href="https://github.com/dionchristian/Ok-Means" target="_blank" rel="noopener noreferrer" class="activity-repo">Ok-Means</a>
+                    <time class="activity-time" datetime="2026-12-05">Dec 2026</time>
+                  </div>
+                  <p class="activity-desc">K-Means clustering algorithm implementation in Java with visualization.</p>
+                </li>
+                <li class="activity-item">
+                  <div class="activity-top">
+                    <a href="https://github.com/dionchristian/json-memory" target="_blank" rel="noopener noreferrer" class="activity-repo">json-memory</a>
+                    <time class="activity-time" datetime="2026-11-18">Nov 2026</time>
+                  </div>
+                  <p class="activity-desc">Zero-dependency Python library for hierarchical associative AI agent memory.</p>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -213,13 +289,38 @@
                 <figcaption class="preview-caption">Mobile banking concept illustration</figcaption>
               </figure>
 
-              <figure class="case-flow">
-                <figcaption>System overview</figcaption>
-                <ol class="flow-steps">
-                  <li>VariaGo mobile app</li>
-                  <li>Bank backend &amp; payment gateway</li>
-                  <li>SNAP virtual accounts &amp; QRIS</li>
-                </ol>
+              <figure class="case-flow case-flow-svg">
+                <figcaption>System overview &amp; governance rail</figcaption>
+                <svg class="arch-svg" viewBox="0 0 760 172" role="img" aria-labelledby="variago-svg-title">
+                  <title id="variago-svg-title">VariaGo architecture: VariaGo PWA connects to Bank Backend and SNAP BI Payment Gateway, then BNI SNAP Virtual Accounts and QRIS, backed by Maker-Checker, RBAC, and POJK 34/2025 controls.</title>
+                  <defs>
+                    <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="svg-arrow-fill" />
+                    </marker>
+                  </defs>
+                  <!-- Primary payment flow nodes -->
+                  <rect x="12" y="16" width="196" height="68" rx="8" class="svg-node" />
+                  <text x="110" y="45" text-anchor="middle" class="svg-title">VariaGo PWA</text>
+                  <text x="110" y="64" text-anchor="middle" class="svg-sub">Vue 3 · Customer App</text>
+
+                  <rect x="266" y="16" width="228" height="68" rx="8" class="svg-node svg-node-accent" />
+                  <text x="380" y="45" text-anchor="middle" class="svg-title">Backend &amp; Gateway</text>
+                  <text x="380" y="64" text-anchor="middle" class="svg-sub">Laravel + TS · SNAP Sig &amp; Recon</text>
+
+                  <rect x="552" y="16" width="196" height="68" rx="8" class="svg-node" />
+                  <text x="650" y="45" text-anchor="middle" class="svg-title">BNI SNAP VA &amp; QRIS</text>
+                  <text x="650" y="64" text-anchor="middle" class="svg-sub">Payments &amp; Settlement</text>
+
+                  <!-- Animated signal connectors -->
+                  <line x1="208" y1="50" x2="262" y2="50" class="svg-flow-line" marker-end="url(#flow-arrow)" />
+                  <line x1="494" y1="50" x2="548" y2="50" class="svg-flow-line" marker-end="url(#flow-arrow)" />
+                  <line x1="380" y1="84" x2="380" y2="114" class="svg-flow-line svg-flow-slow" />
+
+                  <!-- Governance control rail -->
+                  <rect x="108" y="116" width="544" height="42" rx="8" class="svg-rail" />
+                  <circle cx="132" cy="137" r="4" class="svg-pulse-dot" />
+                  <text x="388" y="141" text-anchor="middle" class="svg-rail-text">Maker–Checker · RBAC Reviews · DR Drills · POJK 34/2025 &amp; UU PDP</text>
+                </svg>
               </figure>
 
               <details class="case-details">
@@ -807,6 +908,19 @@
                 you up at 3am. I optimize for production reliability over architectural
                 purity — real users care whether it works."
               </blockquote>
+
+              <figure class="telemetry-anchor" aria-hidden="true">
+                <div class="telemetry-head">
+                  <span class="telemetry-label"><span class="live-dot"></span>Observability loop</span>
+                  <span class="telemetry-meta">logs · probes · alerts</span>
+                </div>
+                <svg class="telemetry-svg" viewBox="0 0 360 76" fill="none">
+                  <line x1="0" y1="22" x2="360" y2="22" class="telemetry-grid" />
+                  <line x1="0" y1="48" x2="360" y2="48" class="telemetry-grid" />
+                  <path d="M 4 48 L 62 48 L 76 48 L 88 26 L 100 62 L 112 16 L 124 48 L 194 48 L 208 34 L 220 56 L 232 22 L 244 48 L 356 48" class="telemetry-track" />
+                  <path d="M 4 48 L 62 48 L 76 48 L 88 26 L 100 62 L 112 16 L 124 48 L 194 48 L 208 34 L 220 56 L 232 22 L 244 48 L 356 48" class="telemetry-wave" />
+                </svg>
+              </figure>
             </div>
 
             <ol class="approach-list animate-on-scroll">

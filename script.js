@@ -164,5 +164,131 @@
       });
       root.classList.add("reveal-ready");
     }
+
+    // Progressive enhancement: live public GitHub activity in #now
+    const activityList = document.getElementById("gh-activity-list");
+    const feedStatus = document.getElementById("gh-feed-status");
+    const GH_CACHE_KEY = "gh_latest_repos_v1";
+    const GH_CACHE_TTL_MS = 600000;
+    const GH_ENDPOINT = "https://api.github.com/users/dionchristian/repos?sort=pushed&per_page=6";
+
+    function formatRelativeTime(isoString, nowMs) {
+      const ts = Date.parse(isoString);
+      if (Number.isNaN(ts)) return "";
+      const diffSec = Math.floor(((nowMs || Date.now()) - ts) / 1000);
+      if (diffSec < 60) return "just now";
+      if (diffSec < 3600) return Math.floor(diffSec / 60) + "m ago";
+      if (diffSec < 86400) return Math.floor(diffSec / 3600) + "h ago";
+      if (diffSec < 2592000) return Math.floor(diffSec / 86400) + "d ago";
+      return new Date(ts).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    }
+
+    function filterValidRepos(repos) {
+      if (!Array.isArray(repos)) return [];
+      return repos
+        .filter(function (repo) {
+          return (
+            repo &&
+            !repo.fork &&
+            typeof repo.name === "string" &&
+            repo.name.trim().length > 0 &&
+            typeof repo.html_url === "string" &&
+            repo.html_url.indexOf("https://github.com/") === 0
+          );
+        })
+        .slice(0, 3);
+    }
+
+    function renderRepos(repos) {
+      if (!activityList) return;
+      const items = filterValidRepos(repos);
+      if (items.length === 0) return;
+
+      const frag = document.createDocumentFragment();
+      items.forEach(function (repo) {
+        const li = document.createElement("li");
+        li.className = "activity-item";
+
+        const top = document.createElement("div");
+        top.className = "activity-top";
+
+        const link = document.createElement("a");
+        link.className = "activity-repo";
+        link.href = repo.html_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = repo.name;
+
+        const time = document.createElement("time");
+        time.className = "activity-time";
+        if (typeof repo.pushed_at === "string") {
+          time.setAttribute("datetime", repo.pushed_at);
+          time.textContent = formatRelativeTime(repo.pushed_at);
+        }
+
+        top.appendChild(link);
+        top.appendChild(time);
+
+        const desc = document.createElement("p");
+        desc.className = "activity-desc";
+        const body =
+          typeof repo.description === "string" && repo.description.trim()
+            ? repo.description.trim()
+            : "Public repository on GitHub.";
+        desc.textContent =
+          typeof repo.language === "string" && repo.language.trim()
+            ? repo.language.trim() + " · " + body
+            : body;
+
+        li.appendChild(top);
+        li.appendChild(desc);
+        frag.appendChild(li);
+      });
+
+      if (activityList.replaceChildren) {
+        activityList.replaceChildren(frag);
+      } else {
+        while (activityList.firstChild) activityList.removeChild(activityList.firstChild);
+        activityList.appendChild(frag);
+      }
+
+      if (feedStatus) {
+        feedStatus.textContent = "Live · GitHub";
+        feedStatus.classList.add("is-live");
+      }
+    }
+
+    if (activityList && typeof fetch === "function") {
+      let cached = null;
+      try {
+        const raw = sessionStorage.getItem(GH_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Date.now() - parsed.ts < GH_CACHE_TTL_MS && Array.isArray(parsed.data)) {
+            cached = parsed.data;
+          }
+        }
+      } catch (e) {}
+
+      if (cached) {
+        renderRepos(cached);
+      } else {
+        fetch(GH_ENDPOINT, { headers: { Accept: "application/vnd.github+json" } })
+          .then(function (res) {
+            if (!res.ok) throw new Error("GitHub API " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!Array.isArray(data)) return;
+            try {
+              sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+            } catch (e) {}
+            renderRepos(data);
+          })
+          .catch(function () {
+            // Keep static fallback intact on error or rate limit.
+          });
+      }
+    }
   });
 })();
