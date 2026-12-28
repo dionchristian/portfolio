@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoreTax XML audit &amp; export module — Dion Christian</title>
+    <meta
+      name="description"
+      content="Clean-room CoreTax XML demo, sample audit report and fixed-scope offers for Indonesian HRIS/payroll, ERP and tax-tech teams: TaxInvoiceBulk (e-Faktur Keluaran) and MmPayrollBulk (BPMP PPh 21). Not a PJAP, not affiliated with DJP."
+    />
+    <link rel="canonical" href="https://veludra.web.id/coretax/" />
+    <link rel="alternate" hreflang="en" href="https://veludra.web.id/coretax/" />
+    <link rel="alternate" hreflang="id" href="https://veludra.web.id/coretax/id/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dion Christian" />
+    <meta property="og:url" content="https://veludra.web.id/coretax/" />
+    <meta property="og:title" content="CoreTax XML audit &amp; export module — Dion Christian" />
+    <meta
+      property="og:description"
+      content="Tested clean-room demo for Faktur Pajak Keluaran (TaxInvoiceBulk) and BPMP PPh 21 (MmPayrollBulk), a real synthetic sample audit, and fixed-scope audit/module offers for Indonesian software teams."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CoreTax XML audit &amp; export module — Dion Christian" />
+    <meta
+      name="twitter:description"
+      content="Clean-room CoreTax XML demo, sample audit report and fixed-scope offers for Indonesian software teams. Not a PJAP, not affiliated with DJP."
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-family='Inter,sans-serif' font-size='18' font-weight='700' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="coretax.css" />
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script defer src="coretax.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="wrap head-in">
+        <a class="brand" href="https://veludra.web.id/">DC<span>.</span><small>CoreTax XML</small></a>
+        <nav class="head-nav" aria-label="Page sections">
+          <a href="#proof">Proof</a>
+          <a href="#sample">Sample audit</a>
+          <a href="#offers">Offers</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="head-actions">
+          <a class="pill-btn" href="id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <button
+            class="pill-btn"
+            id="theme-toggle"
+            type="button"
+            data-label-dark="Dark"
+            data-label-light="Light"
+            data-aria-dark="Switch to dark theme"
+            data-aria-light="Switch to light theme"
+          >
+            Dark
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap hero">
+        <p class="eyebrow">Clean-room demo · CoreTax XML · Indonesia</p>
+        <h1>CoreTax XML export &amp; readiness audits for Indonesian software teams</h1>
+        <p class="lead">
+          I help HRIS/payroll, ERP/accounting, and tax-tech teams map their data to DJP formats —
+          <code>TaxInvoiceBulk</code> (Faktur Pajak Keluaran) and <code>MmPayrollBulk</code> (BPMP
+          PPh 21) — covering validation, XML generation, and upload-result reconciliation by
+          <code>Referensi</code>. Fixed scope, async delivery, evenings after 18:00 WIB and
+          weekends (UTC+7).
+        </p>
+        <div class="chips">
+          <span class="chip warn">Not a PJAP</span>
+          <span class="chip warn">Not affiliated with DJP</span>
+          <span class="chip">No tax advice</span>
+          <span class="chip">No uploads to Coretax</span>
+          <span class="chip">Synthetic demo data only</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Start with a 3–5 evening audit</a>
+          <a class="btn" href="assets/sample-audit-report-en.pdf">Read the sample audit report (PDF)</a>
+        </div>
+      </section>
+
+      <section class="wrap stats" aria-label="Key facts">
+        <div class="stat">
+          <b>99/99</b>
+          <span>tests passing across the Node.js and PHP ports</span>
+        </div>
+        <div class="stat">
+          <b>2 XML formats</b>
+          <span>Faktur Pajak Keluaran + BPMP PPh 21</span>
+        </div>
+        <div class="stat">
+          <b>8 errors · 7 warnings</b>
+          <span>found in the 5-invoice synthetic sample audit</span>
+        </div>
+        <div class="stat">
+          <b>IDR 3–7M</b>
+          <span>opening anchor for the readiness audit, excluding tax</span>
+        </div>
+      </section>
+
+      <section class="section" id="proof">
+        <div class="wrap">
+          <p class="kicker">What the demo does</p>
+          <h2>Tested behaviour, not slideware</h2>
+          <p class="section-intro">
+            The clean-room demo kit ships in two zero-dependency MIT ports: Node.js 18+ (ESM) and
+            PHP 8.1+ (with an optional Laravel service provider and facade). Every capability below
+            is covered by both test suites (49/49 Node.js, 50/50 PHP), both generate byte-identical
+            sample XML, and both run only on synthetic data. It is a technical toolkit — not a tax
+            opinion and not a guarantee that Coretax will accept any filing.
+          </p>
+
+          <div class="cards">
+            <article class="card">
+              <span class="card-tag">TaxInvoiceBulk</span>
+              <h3>Faktur Pajak Keluaran — validate &amp; generate</h3>
+              <ul>
+                <li>JSON → XML validation and generation; opening tag order follows DJP's v1.4 sample and the v1.6.1 workbook headers, including the <code>BuyerAdress</code> spelling.</li>
+                <li>TIN buyers emit <code>BuyerDocumentNumber</code> <code>-</code>; non-TIN buyers emit zero TIN, 22-zero IDTKU, and their own document number.</li>
+                <li>Warns when <code>BuyerCountry</code> is <code>IND</code> (India) instead of <code>IDN</code>.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">DPP · PPN · PPnBM</span>
+              <h3>Per-line tax maths with explicit assumptions</h3>
+              <ul>
+                <li>Transaction code <code>04</code> → <code>OtherTaxBase = round2(TaxBase × 11/12)</code> (DPP Nilai Lain); other codes → <code>TaxBase</code>.</li>
+                <li><code>--vat-rate</code> override (default 12%); forcing a pricing mode warns on conflict instead of silently overriding.</li>
+                <li>PPnBM is restricted to goods lines; price at most 2 decimals; unit codes checked against <code>UM.0001–UM.0039</code> (Nov 2026 list).</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">MmPayrollBulk</span>
+              <h3>BPMP PPh 21 — validate &amp; generate</h3>
+              <ul>
+                <li>Payroll JSON → XML; <code>TaxPeriodMonth</code> zero-padded <code>01</code>–<code>12</code>.</li>
+                <li><code>Resident</code> / <code>Foreign</code> with <code>CounterpartPassport xsi:nil="true"</code> for residents; PTKP list; <code>N/A</code> / <code>DTP</code> / <code>ETC</code>.</li>
+                <li>Default <code>IDPlaceOfBusinessActivity</code> = TIN/NITKU + <code>000000</code>; withholding date cannot precede the tax period.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Reconciliation</span>
+              <h3>Upload-result CSV matched by <code>Referensi</code></h3>
+              <ul>
+                <li>Duplicate <code>Referensi</code> → <code>AMBIGUOUS</code>; missing result → <code>PENDING</code>; empty or unknown status → <code>UNKNOWN</code>.</li>
+                <li>Approved/amended without a Faktur number → <code>INVOICE_NUMBER_MISSING</code>; date mismatch → <code>RESULT_DATE_MISMATCH</code>.</li>
+                <li>Never guesses: ambiguous rows are reported, not applied; unmatched result rows are listed separately.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout warn">
+            <strong>Out of scope — not claimed.</strong> Tax advice or deciding rates, bases, object
+            codes, or facility eligibility · acting as a PJAP, uploading to Coretax, or holding
+            production credentials · guaranteed Coretax acceptance · <code>A1Bulk</code>/<code>BPA1</code>,
+            <code>A2Bulk</code>/<code>BPA2</code>, <code>Bp21Bulk</code>, TER lookup, PPh 21
+            calculation, PTKP annual office, e-Bupot unifikasi, and NPWP/NIK checksum validation.
+            Some of these can be scoped separately.
+          </div>
+          <div class="callout">
+            <strong>Template baseline.</strong> Rules reflect the DJP files checked in December 2026
+            (v1.4 XML sample, v1.6.1 converter workbook, BPMP v3 workbook/sample). DJP updates
+            templates — always confirm against the latest official files before production use.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sample">
+        <div class="wrap">
+          <p class="kicker">Worked example · synthetic data</p>
+          <h2>What the audit deliverable looks like</h2>
+          <p class="section-intro">
+            A deliberately defective 5-invoice synthetic file, run through the kit's validator,
+            produces a real report: <strong>8 BLOCKERs</strong>, <strong>7 HIGH warnings</strong>,
+            <strong>6 TAX-VERIFY questions</strong>, <strong>2 of 5 invoices clean</strong>, and a
+            batch marked <strong>INVALID</strong> (no XML generated).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Finding</th>
+                  <th scope="col">Severity</th>
+                  <th scope="col">What it catches</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Invoice date <code>2026-02-30</code></td>
+                  <td><span class="sev blocker">BLOCKER</span></td>
+                  <td>Not a real calendar date; XML generation is blocked.</td>
+                </tr>
+                <tr>
+                  <td>Missing/out-of-range 07/08 facility fields</td>
+                  <td><span class="sev blocker">BLOCKER</span></td>
+                  <td><code>AddInfo</code> <code>TD.005NN</code> / <code>FacilityStamp</code> <code>TD.011NN</code> missing; suffix <code>99</code> outside <code>01–31</code>.</td>
+                </tr>
+                <tr>
+                  <td>PPnBM on a service line</td>
+                  <td><span class="sev blocker">BLOCKER</span></td>
+                  <td>PPnBM applies to goods, not services.</td>
+                </tr>
+                <tr>
+                  <td>Bad buyer/line values</td>
+                  <td><span class="sev blocker">BLOCKER</span></td>
+                  <td>Passport <code>A1</code> (too short), unit <code>UM.0099</code> outside list, price <code>1000.123</code> with 3 decimals.</td>
+                </tr>
+                <tr>
+                  <td>TIN buyer with extra document number</td>
+                  <td><span class="sev blocker">BLOCKER</span></td>
+                  <td>TIN buyers must omit <code>documentNumber</code> or set <code>-</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>BuyerCountry = IND</code></td>
+                  <td><span class="sev high">HIGH</span></td>
+                  <td>India's ISO code; Indonesian buyers use <code>IDN</code>.</td>
+                </tr>
+                <tr>
+                  <td>Duplicate <code>Referensi AUD-0001</code></td>
+                  <td><span class="sev high">HIGH</span></td>
+                  <td>Batch-level duplicate makes reconciliation <code>AMBIGUOUS</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="downloads">
+            <a class="btn small primary" href="assets/sample-audit-report-en.pdf">Sample audit report · EN (PDF, 10 pages)</a>
+            <a class="btn small" href="assets/sample-audit-report-id.pdf">Laporan contoh · ID (PDF)</a>
+            <a class="btn small" href="assets/sample-audit-findings.csv">Findings (CSV)</a>
+            <a class="btn small" href="assets/coretax-onepager-en.pdf?v=1.1">One-pager · EN (PDF)</a>
+            <a class="btn small" href="assets/coretax-onepager-id.pdf?v=1.1">One-pager · ID (PDF)</a>
+          </div>
+          <p class="fine">
+            The client name in the sample (PT Klien Contoh Sintetis / ContohHRIS) is fictional. Every
+            count and finding above comes from the actual validator output on
+            <code>sample-audit-input.json</code>. The demo kit source and tests (Node.js 18+ and
+            PHP 8.1+ with optional Laravel bindings, synthetic data, MIT) are available as a zip on
+            request.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="offers">
+        <div class="wrap">
+          <p class="kicker">Engagements · opening anchors</p>
+          <h2>Four fixed-scope ways to work together</h2>
+          <div class="table-wrap">
+            <table class="offer-table">
+              <thead>
+                <tr>
+                  <th scope="col">Offer</th>
+                  <th scope="col">Main deliverable</th>
+                  <th scope="col">Turnaround</th>
+                  <th scope="col">Opening anchor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1 · CoreTax XML readiness audit</strong></td>
+                  <td>Review of 2–3 synthetic samples + field mapping against the latest DJP templates; errors/warnings with evidence; TAX-VERIFY questions for your tax advisor; fix plan; report + 60-minute walkthrough. No upload.</td>
+                  <td>3–5 evenings</td>
+                  <td>IDR 3–7M<br /><span class="fine">one-off · 50% upfront</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2 · CoreTax export module</strong></td>
+                  <td>Code in your repo: DB → XML mapping, pre-submit validation, upload-result CSV reconciliation by <code>Referensi</code>, tests + synthetic fixtures, README. For Faktur Keluaran and/or BPMP PPh 21.</td>
+                  <td>2–4 weeks</td>
+                  <td>IDR 12–30M<br /><span class="fine">per module · milestones</span></td>
+                </tr>
+                <tr>
+                  <td><strong>3 · PJAP host-to-host connector</strong></td>
+                  <td>For teams already using a PJAP with an API: auth, retry/idempotency, polling/callbacks, status reconciliation. Your PJAP account and credentials stay yours.</td>
+                  <td>3–6 weeks</td>
+                  <td>IDR 20–45M<br /><span class="fine">fixed scope</span></td>
+                </tr>
+                <tr>
+                  <td><strong>4 · Regulatory maintenance retainer</strong></td>
+                  <td>Monitor DJP template/code changes, small fixes, written support. Max. 8 hours/month.</td>
+                  <td>Monthly</td>
+                  <td>IDR 2–5M/mo<br /><span class="fine">billed in advance</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">
+            Opening price anchors, excluding taxes; final figures are locked in the SOW. Default
+            terms: 50% deposit before start, balance on milestones. The audit fee can be credited
+            toward a module or connector if the SOW is signed within 14 days (example 50%; terms in
+            SOW). I work asynchronously in the evenings after 18:00 WIB and on weekends — no
+            full-time roles.
+          </p>
+
+          <ol class="steps" aria-label="How an engagement starts">
+            <li class="step">
+              <b><i>1</i>Contact</b>
+              <p>Send 1 synthetic sample (Excel/CSV/JSON) and the DJP template version you follow. I reply with scope and an estimate.</p>
+            </li>
+            <li class="step">
+              <b><i>2</i>SOW</b>
+              <p>Scope, price, milestones and the 50% deposit are locked in writing.</p>
+            </li>
+            <li class="step">
+              <b><i>3</i>Audit / build</b>
+              <p>Async delivery in the evenings and on weekends with regular written updates.</p>
+            </li>
+            <li class="step">
+              <b><i>4</i>Handover</b>
+              <p>Report or code + tests/docs, a 60-minute walkthrough, and an optional retainer.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap">
+          <p class="kicker">Contact</p>
+          <h2>Tell me what you are integrating</h2>
+          <p class="section-intro">
+            Send 1 synthetic sample file and the DJP template version (v1.4, v1.6.1, or BPMP v3).
+            I will reply with scope and an estimate. Please do not send real taxpayer data in the
+            first message.
+          </p>
+
+          <div class="contact-box">
+            <div class="contact-links">
+              <a class="btn primary" href="mailto:dion.christiann@gmail.com?subject=CoreTax%20XML%20inquiry">Email dion.christiann@gmail.com</a>
+              <a class="btn" href="https://wa.me/628817203939" rel="noopener">WhatsApp +62 881 7203 939</a>
+              <a class="btn" href="https://www.linkedin.com/in/dion-christian/" rel="noopener">LinkedIn</a>
+              <a class="btn" href="https://veludra.web.id/">veludra.web.id</a>
+            </div>
+            <p class="contact-meta">
+              Dion Christian · Independent contractor · Jakarta, Indonesia (UTC+7) · async, evenings
+              after 18:00 WIB and weekends.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>
+          Informational page only — not a binding offer until an SOW is signed. Prices exclude taxes
+          that may be withheld or imposed. Not tax or legal advice. Dion Christian is an independent
+          contractor: not a Client employee, not a PJAP, and not affiliated with DJP. All tax
+          positions remain with the Client and its tax advisor. Demo data is synthetic.
+        </p>
+        <p>
+          Template baseline checked December 2026 (v1.4 sample, v1.6.1 converter workbook, BPMP v3);
+          verify against the latest DJP files before production. v1 · 28 December 2026 ·
+          <a href="https://veludra.web.id/">veludra.web.id</a> ·
+          <a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
